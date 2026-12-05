@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using TestAssert = Microsoft.VisualStudio.TestTools.UnitTesting.Assert;
 using System.Collections.Generic;
-using Tanukinomori.commons;
+using tanu.CruiseAssist;
 
 namespace Tanukinomori
 {
@@ -10,14 +11,14 @@ namespace Tanukinomori
 		[TestMethod]
 		public void ToStringTest001()
 		{
-			Assert.AreEqual("", ListUtils.ToString(null));
+			TestAssert.AreEqual("", ListUtils.ToString((List<int>)null));
 		}
 
 		[TestMethod]
 		public void ToStringTest002()
 		{
 			var list = new List<int>();
-			Assert.AreEqual("", ListUtils.ToString(list));
+			TestAssert.AreEqual("", ListUtils.ToString(list));
 		}
 
 		[TestMethod]
@@ -25,7 +26,7 @@ namespace Tanukinomori
 		{
 			var list = new List<int>();
 			list.Add(123);
-			Assert.AreEqual("123", ListUtils.ToString(list));
+			TestAssert.AreEqual("123", ListUtils.ToString(list));
 		}
 
 		[TestMethod]
@@ -34,7 +35,7 @@ namespace Tanukinomori
 			var list = new List<int>();
 			list.Add(123);
 			list.Add(456);
-			Assert.AreEqual("123,456", ListUtils.ToString(list));
+			TestAssert.AreEqual("123,456", ListUtils.ToString(list));
 		}
 
 		[TestMethod]
@@ -44,21 +45,21 @@ namespace Tanukinomori
 			list.Add(123);
 			list.Add(456);
 			list.Add(789);
-			Assert.AreEqual("123,456,789", ListUtils.ToString(list));
+			TestAssert.AreEqual("123,456,789", ListUtils.ToString(list));
 		}
 
 		[TestMethod]
 		public void ParseTest001()
 		{
 			var list = new List<int>();
-			CollectionAssert.AreEquivalent(list, ListUtils.Parse(null));
+			CollectionAssert.AreEquivalent(list, ListUtils.ParseToIntList(null));
 		}
 
 		[TestMethod]
 		public void ParseTest002()
 		{
 			var list = new List<int>();
-			CollectionAssert.AreEquivalent(list, ListUtils.Parse(""));
+			CollectionAssert.AreEquivalent(list, ListUtils.ParseToIntList(""));
 		}
 
 		[TestMethod]
@@ -66,7 +67,7 @@ namespace Tanukinomori
 		{
 			var list = new List<int>();
 			list.Add(123);
-			CollectionAssert.AreEquivalent(list, ListUtils.Parse("123"));
+			CollectionAssert.AreEquivalent(list, ListUtils.ParseToIntList("123"));
 		}
 
 		[TestMethod]
@@ -75,7 +76,7 @@ namespace Tanukinomori
 			var list = new List<int>();
 			list.Add(123);
 			list.Add(456);
-			CollectionAssert.AreEquivalent(list, ListUtils.Parse("123,456"));
+			CollectionAssert.AreEquivalent(list, ListUtils.ParseToIntList("123,456"));
 		}
 
 		[TestMethod]
@@ -85,7 +86,7 @@ namespace Tanukinomori
 			list.Add(123);
 			list.Add(456);
 			list.Add(789);
-			CollectionAssert.AreEquivalent(list, ListUtils.Parse("123,456,789"));
+			CollectionAssert.AreEquivalent(list, ListUtils.ParseToIntList("123,456,789"));
 		}
 	}
 }

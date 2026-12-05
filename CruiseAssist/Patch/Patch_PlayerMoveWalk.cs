@@ -62,7 +62,7 @@ internal class Patch_PlayerMoveWalk
         }
         int indicatorAstroId = GameMain.mainPlayer.navigation.indicatorAstroId;
         int indicatorEnemyId = GameMain.mainPlayer.navigation.indicatorEnemyId;
-        int indicatorMsgId = GameMain.mainPlayer.navigation.indicatorMsgId;
+        int indicatorMsgId = GameMain.mainPlayer.navigation.indicatorDoodadObjId;
         if (UIRoot.instance.uiGame.starmap.focusHive != null)
         {
             return;
@@ -127,10 +127,14 @@ internal class Patch_PlayerMoveWalk
             if(indicatorMsgId == 0)
             {
                 CruiseAssistPlugin.SelectTargetMsg = null;
+                if (indicatorAstroId == 0)
+                {
+                    CruiseAssistPlugin.SelectTargetStar = null;
+                }
             }
             else
             {
-                CruiseAssistPlugin.SelectTargetMsg = GameMain.gameScenario.cosmicMessageManager.messages[indicatorMsgId];
+                CruiseAssistPlugin.SelectTargetMsg = GameMain.gameScenario.doodadManager.doodadObjPool[indicatorMsgId];
                 CruiseAssistPlugin.SelectTargetStar = CruiseAssistPlugin.SelectTargetMsg.nearStar;
                 CruiseAssistPlugin.SelectTargetEnemyIdF = 0;
                 CruiseAssistPlugin.SelectTargetPlanet = null;
@@ -142,7 +146,18 @@ internal class Patch_PlayerMoveWalk
             }
         }
 
-        if (CruiseAssistPlugin.SelectTargetStar != null)
+        // Doodads can orbit a star or float in deep space. Navigate to the object
+        // itself in either case, rather than requiring a nearby star first.
+        if (CruiseAssistPlugin.SelectTargetMsg != null)
+        {
+            if ((CruiseAssistPlugin.SelectTargetMsg.uPosition - GameMain.mainPlayer.uPosition).magnitude < CruiseAssistPlugin.MSG_IN_RANGE)
+            {
+                CruiseAssistPlugin.Deactivate();
+                return;
+            }
+            CruiseAssistPlugin.TargetMsg = CruiseAssistPlugin.SelectTargetMsg;
+        }
+        else if (CruiseAssistPlugin.SelectTargetStar != null)
         {
             if (GameMain.localStar != null && CruiseAssistPlugin.SelectTargetStar.id == GameMain.localStar.id)
             {
@@ -175,15 +190,6 @@ internal class Patch_PlayerMoveWalk
                         return;
                     }
                     CruiseAssistPlugin.TargetHive = CruiseAssistPlugin.SelectTargetHive;
-                }
-                else if (CruiseAssistPlugin.SelectTargetMsg != null)
-                {
-                    if ((CruiseAssistPlugin.SelectTargetMsg.uPosition - GameMain.mainPlayer.uPosition).magnitude < CruiseAssistPlugin.MSG_IN_RANGE)
-                    {
-                        CruiseAssistPlugin.Deactivate();
-                        return;
-                    }
-                    CruiseAssistPlugin.TargetMsg = CruiseAssistPlugin.SelectTargetMsg;
                 }
                 else if (CruiseAssistPlugin.ReticuleTargetPlanet != null)
                 {

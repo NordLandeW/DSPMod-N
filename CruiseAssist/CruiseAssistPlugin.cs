@@ -29,7 +29,7 @@ namespace tanu.CruiseAssist
     {
         public const string ModGuid = "nord.CruiseAssist";
         public const string ModName = "CruiseAssist-N";
-        public const string ModVersion = "1.4.5";
+        public const string ModVersion = "1.4.6";
 
         public const double HIVE_IN_RANGE = 30000.0;
         public const double ENEMY_IN_RANGE = 3000.0;
@@ -50,7 +50,7 @@ namespace tanu.CruiseAssist
         public static StarData SelectTargetStar = null;
         public static PlanetData SelectTargetPlanet = null;
         public static EnemyDFHiveSystem SelectTargetHive = null;
-        public static CosmicMessageData SelectTargetMsg = null;
+        public static DoodadData SelectTargetMsg = null;
         public static EnemyData SelectTargetEnemy => GameMain.spaceSector.enemyPool[SelectTargetEnemyId];
         public static int SelectTargetAstroId = 0;
         public static int SelectTargetEnemyId = 0;
@@ -59,7 +59,7 @@ namespace tanu.CruiseAssist
         public static StarData TargetStar = null;
         public static PlanetData TargetPlanet = null;
         public static EnemyDFHiveSystem TargetHive = null;
-        public static CosmicMessageData TargetMsg = null;
+        public static DoodadData TargetMsg = null;
         public static int TargetEnemyId = 0;
         public static bool lockOn = false;
         public static StarData preloadStar = null;
@@ -82,12 +82,12 @@ namespace tanu.CruiseAssist
             }
             return enemyData.name;
         };
-        public static Func<CosmicMessageData, string> GetMsgName = msg =>
+        public static Func<DoodadData, string> GetMsgName = msg =>
         {
             var msgId = msg.protoId;
             var destName = "";
             destName = "宇宙讯息".Translate();
-            if (msgId > CosmicMessageProto.maxProtoId)
+            if (msgId == DoodadProto.kDFCommunicatorID)
                 destName = "黑雾通讯器".Translate();
             return destName;
         };
@@ -259,7 +259,7 @@ namespace tanu.CruiseAssist
             ClearSelectedTarget();
             GameMain.mainPlayer.navigation.indicatorAstroId = 0;
             GameMain.mainPlayer.navigation.indicatorEnemyId = 0;
-            GameMain.mainPlayer.navigation.indicatorMsgId = 0;
+            GameMain.mainPlayer.navigation.indicatorDoodadObjId = 0;
             lockOn = false;
             AbortPreloadStar();
             extensions.ForEach(delegate (CruiseAssistExtensionAPI extension)
